@@ -1,0 +1,57 @@
+﻿@model IEnumerable<MindTechWebAppMvc.Models.Student>
+<link rel="stylesheet" type="text/css" href="~/css/shared.css">
+@{
+    ViewData["Title"] = "Students Records";
+}
+
+
+<div class="container mt-5">
+    <h3>Students Records</h3>
+    <hr />
+
+    <table class="table table  table-hover" style="border: 1px solid #ccc;">
+        <tr>
+            <th style="border: 1px solid #ccc;">@Html.DisplayNameFor(model => model.StudentId)</th>
+            <th style="border: 1px solid #ccc;">@Html.DisplayNameFor(model => model.FirstName)</th>
+            <th style="border: 1px solid #ccc;">@Html.DisplayNameFor(model => model.MiddleName)</th>
+            <th style="border: 1px solid #ccc;">@Html.DisplayNameFor(model => model.LastName)</th>
+            <th style="border: 1px solid #ccc;">@Html.DisplayNameFor(model => model.DateOfBirth)</th>
+            <th style="border: 1px solid #ccc;">@Html.DisplayNameFor(model => model.Email)</th>
+            <th style="border: 1px solid #ccc;">@Html.DisplayNameFor(model => model.Password)</th>
+            <th style="border: 1px solid #ccc;">@Html.DisplayNameFor(model => model.Role)</th>
+            <th style="border: 1px solid #ccc;">@Html.DisplayNameFor(model => model.RegistrationDate)</th>
+       
+            <th style="border: 1px solid #ccc;">Delete</th>
+        </tr>
+
+        @foreach (var item in Model)
+        {
+            <tr onclick="window.location.href='/Students/Edit/@item.StudentId'" style="cursor: pointer">
+                <td style="border: 1px solid #ccc;">@item.StudentId</td>
+                <td style="border: 1px solid #ccc;">@item.FirstName</td>
+                <td style="border: 1px solid #ccc;">@item.MiddleName</td>
+                <td style="border: 1px solid #ccc;">@item.LastName</td>
+                <td style="border: 1px solid #ccc;">@item.DateOfBirth</td>
+                <td style="border: 1px solid #ccc;">@item.Email</td>
+                <td style="border: 1px solid #ccc;">@item.Password</td>
+                <td style="border: 1px solid #ccc;">@item.Role</td>
+                <td style="border: 1px solid #ccc;">@item.RegistrationDate</td>
+                <td>
+                    <a asp-action="Delete" asp-route-id="@item.StudentId" class="btn btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </table>
+    <div class="mb-3 d-flex align-items-center">
+        <a asp-action="Create" class="btn btn-primary">Add New Student</a>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+

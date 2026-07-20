@@ -1,0 +1,70 @@
+﻿@model List<MindTechWebAppMvc.ViewModels.StudentGradeViewModel>
+
+<div class="container mt-5">
+    <p class="text-center mb-4" style="font-size:27px;">Final Grades</p>
+    <hr />
+
+    <div class="text-center">
+
+
+        @if (Model != null && Model.Any())
+        {
+            <p style="text-align:left"><strong>Name: </strong>@ViewBag.StudentName</p>
+            <p style="text-align:left"><strong>Academic Year: </strong>2024-2025   <strong>Level: 3</strong></p>
+            <table class="table table-bordered text-center align-items-center">
+                <thead>
+                    <tr>
+                        <th>Course Name</th>
+                        <th>Percentage (%)</th> <!-- عمود النسبة المئوية -->
+                        <th>Letter Grade</th> <!-- عمود التقدير -->
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var grade in Model)
+                    {
+                        <tr>
+                            <td>@grade.CourseName</td>
+                            @{
+                                // حساب النسبة المئوية والتقدير لكل مادة
+                                decimal percentage = grade.GradeValue; // افتراض الدرجة الكلية = 100
+                                string letterGrade;
+                                if (percentage >= 90) letterGrade = "A";
+                                else if (percentage >= 80) letterGrade = "B";
+                                else if (percentage >= 70) letterGrade = "C";
+                                else if (percentage >= 50) letterGrade = "D";
+                                else letterGrade = "F";
+                            }
+                            <td>@percentage</td> <!-- عرض النسبة المئوية -->
+                            <td>@letterGrade</td> <!-- عرض التقدير -->
+                        </tr>
+                    }
+                </tbody>
+                <tfoot>
+                    <tr class="table-secondary">
+                        <td colspan="2"><strong>Total Percentage:</strong></td> <!-- تقديم خلية الإجمالي إلى اليسار -->
+                        <td>
+                            @{
+                                var totalPercentage = Model.Sum(g => g.GradeValue); // حساب إجمالي النسب
+                            }
+                            @totalPercentage <!-- عرض إجمالي النسب -->
+                        </td>
+                    </tr>
+                </tfoot>
+                @* حساب النسبة المئوية النهائية *@
+                @{
+                    var totalGrades = Model.Sum(g => g.GradeValue); // إجمالي الدرجات
+                    var averagePercentage = Model.Count > 0 ? totalGrades / Model.Count : 0; // التحقق من عدم القسمة على صفر
+                }
+            </table>
+            <br>
+
+
+
+            <p style="text-align:left"><strong>Final Percentage: </strong>@Math.Round(averagePercentage, 2)%</p> <!-- عرض النسبة المئوية النهائية -->
+        }
+        else
+        {
+            <p class="text-danger text-left"><strong>No grades available.</strong></p>
+        }
+    </div>
+</div>

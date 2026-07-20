@@ -1,0 +1,43 @@
+﻿@model IEnumerable<MindTechWebAppMvc.Models.Assignment>
+<link rel="stylesheet" type="text/css" href="~/css/Home.css">
+@{
+    ViewData["Title"] = "MindTech/Assignments";
+    Layout = "_Layout";
+}
+
+<style>
+    #proc{
+        width:100%
+    }
+</style>
+
+<div class="container">
+    <h1 class="section-title algin">College Events and Updates</h1>
+
+    <hr />
+    <div class="products">
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var item in Model)
+            {
+                <div class="product" id="proc">
+
+                    <h2>@item.Title</h2>
+                    <hr />
+                    <p class="algin"> <strong>Details:</strong>@item.Details</p>
+                    <p class="algin"><strong>Course:</strong> @item.CourseNmae</p>
+                    <p class="algin"><strong>Instructor:</strong> @item.Instructor</p>
+                    <p class="algin"><strong>Submission date:</strong> @item.DueDate.ToString("dd-MM-yyyy hh:mm tt")</p>
+
+                </div>
+            }
+        }
+        else
+        {
+            <div class="product" style="margin-left:410px">
+                <p>No events available at the moment. Please check back later.</p>
+            </div>
+
+        }
+    </div>
+</div>

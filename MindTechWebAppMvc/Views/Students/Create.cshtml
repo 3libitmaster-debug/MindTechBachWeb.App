@@ -1,0 +1,56 @@
+﻿@model MindTechWebAppMvc.Models.Student
+<link rel="stylesheet" type="text/css" href="~/css/shared.css">
+@{
+    ViewData["Title"] = "Add Student";
+}
+
+<div class="container mt-5">
+    <h3>Add New Student</h3>
+    <hr />
+
+    <form asp-controller="Students" asp-action="Create" method="post">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="mb-3 d-flex align-items-center">
+            <label asp-for="FirstName" class="control-label"></label>
+            <input asp-for="FirstName" class="form-control" />
+            <span asp-validation-for="FirstName" class="text-danger"></span>
+        </div>
+        <div class="mb-3 d-flex align-items-center">
+            <label asp-for="MiddleName" class="control-label"></label>
+            <input asp-for="MiddleName" class="form-control" />
+            <span asp-validation-for="MiddleName" class="text-danger"></span>
+        </div>
+        <div class="mb-3 d-flex align-items-center">
+            <label asp-for="LastName" class="control-label"></label>
+            <input asp-for="LastName" class="form-control" />
+            <span asp-validation-for="LastName" class="text-danger"></span>
+        </div>
+        <div class="mb-3 d-flex align-items-center">
+            <label asp-for="DateOfBirth" class="control-label"></label>
+            <input asp-for="DateOfBirth" class="form-control" type="date">
+            <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+        </div>
+        <div class="mb-3 d-flex align-items-center">
+            <label asp-for="Email" class="control-label"></label>
+            <input asp-for="Email" class="form-control" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+        <div class="mb-3 d-flex align-items-center">
+            <label asp-for="Password" class="control-label"></label>
+            <input asp-for="Password" class="form-control" />
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+        <!-- استخدام عنصر Dropdown لتحديد القيم المسموح بها -->
+        <div class="mb-3 d-flex align-items-center">
+            <label asp-for="Role" class="control-label"></label>
+            <select asp-for="Role" class="form-control">
+                <option value="User">User</option>
+                <option value="Admin">Admin</option>
+            </select>
+            <span asp-validation-for="Role" class="text-danger"></span>
+        </div>
+        <input type="submit" value="Add" class="btn btn-success">
+        <a asp-action="Index" class="btn btn-primary">Back</a>
+    </form>
+</div>

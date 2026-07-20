@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.13.35828.75 d17.13
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MindTechWebAppMvc", "MindTechWebAppMvc\MindTechWebAppMvc.csproj", "{D3494652-6235-42FD-82F3-092D0EBF2A5B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D3494652-6235-42FD-82F3-092D0EBF2A5B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D3494652-6235-42FD-82F3-092D0EBF2A5B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D3494652-6235-42FD-82F3-092D0EBF2A5B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D3494652-6235-42FD-82F3-092D0EBF2A5B}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {6124C607-C9F5-48D3-940C-8BF5EF467BBB}
+	EndGlobalSection
+EndGlobal

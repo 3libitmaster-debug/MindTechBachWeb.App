@@ -1,0 +1,21 @@
+﻿body {
+    font-family: 'Jost', sans-serif;
+}
+
+input, textarea, select, button, lable {
+    font-family: 'Jost', sans-serif;
+}
+
+h3, h5 {
+    text-align: left;
+}
+
+form, textarea {
+    margin-left: 20px;
+    width: 500px;
+    text-align: left;
+}
+
+input {
+    margin-left: 10px;
+}

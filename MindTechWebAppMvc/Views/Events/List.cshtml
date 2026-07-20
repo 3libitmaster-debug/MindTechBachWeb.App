@@ -1,0 +1,47 @@
+﻿@model IEnumerable<MindTechWebAppMvc.Models.Event>
+<link rel="stylesheet" type="text/css" href="~/css/shared.css">
+@{
+    ViewData["Title"] = "MindTech/Events Setting";
+}
+
+
+<div class="container mt-5">
+    <h3>Event Records</h3>
+    <hr />
+
+    <table class="table table  table-hover" style="border: 1px solid #ccc;">
+        <tr>
+            <th style="border: 1px solid #ccc;">@Html.DisplayNameFor(model => model.Title)</th>
+            <th style="border: 1px solid #ccc;">@Html.DisplayNameFor(model => model.Description)</th>
+            <th style="border: 1px solid #ccc;">@Html.DisplayNameFor(model => model.EventDate)</th>
+            <th style="border: 1px solid #ccc;">@Html.DisplayNameFor(model => model.Location)</th>
+            <th style="border: 1px solid #ccc;">@Html.DisplayNameFor(model => model.EventImage)</th>
+            <th style="border: 1px solid #ccc;">Delete</th>
+        </tr>
+
+        @foreach (var item in Model)
+        {
+            <tr onclick="window.location.href='/Events/Edit/@item.EventId'" style="cursor: pointer">
+                <td style="border: 1px solid #ccc;">@item.Title</td>
+                <td style="border: 1px solid #ccc;">@item.Description</td>
+                <td style="border: 1px solid #ccc;">@item.EventDate</td>
+                <td style="border: 1px solid #ccc;">@item.Location</td>
+                <td style="border: 1px solid #ccc;"><img src="~/images/@item.EventImage" alt="logo" style="width:100px;"></td>
+                <td>
+                    <a asp-action="Delete" asp-route-id="@item.EventId" class="btn btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </table>
+    <div class="mb-3 d-flex align-items-center">
+        <a asp-action="Add" class="btn btn-primary">Add New Event</a>
+    </div>
+
+
+
+
+
+
+
+
+</div>

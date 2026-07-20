@@ -1,0 +1,51 @@
+﻿@model MindTechWebAppMvc.Models.Event
+<link rel="stylesheet" type="text/css" href="~/css/shared.css">
+@{
+    ViewData["Title"] = "MindTech/Events Setting/Edit";
+}
+<div class="container mt-5">
+    <h2 class="mb-4">Edit Event</h2>
+    <hr />
+    <br />
+    <div class="row">
+        <div class="col-md-4">
+            <form asp-action="Edit">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <input type="hidden" asp-for="EventId" />
+                <div class="mb-3 d-flex align-items-center">
+                    <label asp-for="Title" class="control-label"></label>
+                    <input asp-for="Title" class="form-control" />
+                    <span asp-validation-for="Title" class="text-danger"></span>
+                </div>
+                <div class="mb-3 d-flex align-items-center">
+                    <label asp-for="Description" class="control-label"></label>
+                    <textarea asp-for="Description" class="form-control">@Model.Description</textarea>
+
+                </div>
+                <div class="mb-3 d-flex align-items-center">
+                    <label asp-for="EventDate" class="control-label"></label>
+                    <input asp-for="EventDate" class="form-control" />
+                    <span asp-validation-for="EventDate" class="text-danger"></span>
+                </div>
+                <div class="mb-3 d-flex align-items-center">
+                    <label asp-for="Location" class="control-label"></label>
+                    <input asp-for="Location" class="form-control" />
+                    <span asp-validation-for="Location" class="text-danger"></span>
+                </div>
+                <div class="mb-3 d-flex align-items-center">
+                    <label asp-for="EventImage" class="control-label"></label>
+                    <input asp-for="EventImage" class="form-control" />
+                    <span asp-validation-for="EventImage" class="text-danger"></span>
+                </div>
+                <div class="mb-3 d-flex align-items-center">
+                    <input type="submit" value="Save" class="btn btn-success" />|
+                    <a asp-action="List" class="btn btn-primary">Back</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+
+</div>
+

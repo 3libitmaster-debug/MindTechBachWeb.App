@@ -1,0 +1,43 @@
+﻿@model MindTechWebAppMvc.Models.Event
+<link rel="stylesheet" type="text/css" href="~/css/shared.css">
+@{
+    ViewData["Title"] = "MindTech/Events Setting/Add";
+}
+
+
+<div class="container mt-5">
+    <h3>Add Event</h3>
+    <hr />
+    <form asp-controller="Events" asp-action="Add" method="post">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="mb-3 d-flex align-items-center">
+            <label asp-for="Title" class="control-label"></label>
+            <input asp-for="Title" class="form-control" />
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+        <div class="mb-3 d-flex align-items-center">
+            <label asp-for="Description" class="control-label"></label>
+            <textarea asp-for="Description" class="form-control"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+        <div class="mb-3 d-flex align-items-center">
+            <label asp-for="EventDate" class="control-label"></label>
+            <input asp-for="EventDate" class="form-control" type="datetime-local" />
+            <span asp-validation-for="EventDate" class="text-danger"></span>
+        </div>
+        <div class="mb-3 d-flex align-items-center">
+            <label asp-for="Location" class="control-label"></label>
+            <input asp-for="Location" class="form-control" />
+            <span asp-validation-for="Location" class="text-danger"></span>
+        </div>
+        <div class="mb-3 d-flex align-items-center">
+            <label asp-for="EventImage" class="control-label"></label>
+            <input asp-for="EventImage" class="form-control" />
+            <span asp-validation-for="EventImage" class="text-danger"></span>
+        </div>
+        <button type="submit" class="btn btn-success">Add</button>
+        <a asp-action="List" asp-controller="Events" class="btn btn-primary">Back</a>
+    </form>
+
+</div>

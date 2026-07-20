@@ -1,0 +1,24 @@
+.form-container {
+    padding: 20px;
+    width: 100%;
+    max-width: 1450px;
+    margin-left: 35px;
+    background-color: #fff; /* تغيير لون الخلفية لتكون قريبة من الصورة */
+}
+.form-group .form-control {
+    border-color: #d3d3d3;
+}
+.form-buttons .btn {
+    border-radius: 0;
+}
+.form-buttons .btn-success {
+    background-color: #5cb85c; /* اللون الأخضر */
+    border-color: #4cae4c;
+}
+.form-buttons .btn-danger {
+    background-color: #d9534f; /* اللون الأحمر */
+    border-color: #d43f3a;
+}
+.form-group{
+    width: 200px;
+}

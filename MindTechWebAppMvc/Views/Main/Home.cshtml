@@ -1,0 +1,38 @@
+﻿@model IEnumerable<MindTechWebAppMvc.Models.Event>
+<link rel="stylesheet" type="text/css" href="~/css/Home.css">
+@{
+    ViewData["Title"] = "MindTech/Home";
+    Layout = "_Layout";
+}
+
+<div class="container">
+    <h1 class="section-title">College Events and Updates</h1>
+    <p class="description">
+        Events and News of the Sixth Batch at the College of
+        Computers and Information Technology 'MindTech'<br> at Hadhramaut University-Yemen
+    </p>
+    <hr />
+    <div class="products">
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var item in Model)
+            {
+                <div class="product">
+                    <img src="~/images/@item.EventImage" alt="Event Image" />
+                    <h2>@item.Title</h2>
+                    <hr />
+                    <p class="algin">@item.Description</p>
+                    <p class="algin"><strong>Date:</strong> @item.EventDate.ToString("MMMM dd, yyyy")</p>
+                    <p class="algin"><strong>Location:</strong> @item.Location</p>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="product" style="margin-left:410px">
+                <p>No events available at the moment. Please check back later.</p>
+            </div>
+
+        }
+    </div>
+</div>

@@ -1,0 +1,60 @@
+﻿@model IEnumerable<IGrouping<Student, Grade>>
+
+
+@{
+    ViewData["Title"] = "MindTech/Grades/Setting";
+}
+
+<div class="container mt-5">
+    <h3 class="text-center mb-4">Grades Records</h3>
+    <hr />
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-hover table-bordered align-middle">
+                <thead>
+                    <!-- توحيد اللون مع الصفوف السفلية -->
+                    <tr style="background-color: #f8f9fa;">
+                        <th>Student ID</th>
+                        <th>Student Name</th>
+                        @foreach (var course in Model.FirstOrDefault()?.Select(g => g.Course.CourseName).Distinct())
+                        {
+                            <th>@course</th>
+                        }
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var studentGroup in Model)
+                    {
+                        <!-- عند النقر على الصف يتم الانتقال إلى صفحة التعديل -->
+                        <tr onclick="window.location.href='@Url.Action("Edit", "Grades", new { id = studentGroup.Key.StudentId })'" style="cursor: pointer;">
+                            <td class="text-center">@studentGroup.Key.StudentId</td>
+                            <td>@studentGroup.Key.FirstName @studentGroup.Key.MiddleName @studentGroup.Key.LastName</td>
+                            @foreach (var grade in studentGroup)
+                            {
+                                <td class="text-center">@grade.Grade1</td>
+                            }
+                            <td class="text-center">
+                                <!-- حذف فقط -->
+                                <form asp-action="DeleteAll" method="post" class="d-inline">
+                                    <input type="hidden" name="studentId" value="@studentGroup.Key.StudentId" />
+                                    <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <p class="text-danger text-center"><strong>No grades available to display.</strong></p>
+    }
+
+    <div class="d-flex justify-content-center mt-3">
+        <a asp-action="Create" class="btn btn-success">Add Grades</a>
+    </div>
+</div>

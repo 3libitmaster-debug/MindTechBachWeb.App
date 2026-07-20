@@ -1,0 +1,66 @@
+﻿@model MindTechWebAppMvc.Models.Student
+<link rel="stylesheet" type="text/css" href="~/css/shared.css">
+@{
+    ViewData["Title"] = "Student Profile";
+    Layout = "_Layout";
+}
+
+
+
+<div class="container mt-5">
+    <h3>Student Profile</h3>
+    <div>
+        <hr />
+        <form asp-action="MindTech/Profile">
+            <div class="mb-3 d-flex align-items-center">
+                <label asp-for="StudentId" class="control-label"></label>
+                <input asp-for="StudentId" class="form-control" readonly>
+                <span asp-validation-for="StudentId" class="text-danger"></span>
+            </div>
+            <div class="mb-3 d-flex align-items-center">
+                <label asp-for="FirstName" class="control-label"></label>
+                <input asp-for="FirstName" class="form-control" readonly>
+                <span asp-validation-for="FirstName" class="text-danger"></span>
+            </div>
+            <div class="mb-3 d-flex align-items-center">
+                <label asp-for="MiddleName" class="control-label"></label>
+                <input asp-for="MiddleName" class="form-control" readonly>
+                <span asp-validation-for="MiddleName" class="text-danger"></span>
+            </div>
+            <div class="mb-3 d-flex align-items-center">
+                <label asp-for="LastName" class="control-label"></label>
+                <input asp-for="LastName" class="form-control" readonly>
+                <span asp-validation-for="LastName" class="text-danger"></span>
+            </div>
+            <div class="mb-3 d-flex align-items-center">
+                <label asp-for="DateOfBirth" class="control-label"></label>
+                <input asp-for="DateOfBirth" class="form-control" readonly>
+                <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+            </div>
+            <div class="mb-3 d-flex align-items-center">
+                <label asp-for="Email" class="control-label"></label>
+                <input asp-for="Email" class="form-control" readonly>
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div class="mb-3 d-flex align-items-center">
+                <label asp-for="RegistrationDate" class="control-label"></label>
+                <input asp-for="RegistrationDate" class="form-control" readonly>
+                <span asp-validation-for="RegistrationDate" class="text-danger"></span>
+            </div>
+
+
+
+        </form>
+
+        <form asp-action="Home">
+            <input type="hidden" asp-for="StudentId" />
+            <a asp-action="Home" class="btn btn-primary">Back</a>
+
+        </form>
+
+
+    </div>
+
+</div>
+
+
